@@ -11,33 +11,42 @@ import {
   View,
 } from "react-native";
 import { Button, SocialIcon } from "react-native-elements";
-import * as Facebook from "expo-facebook";
+import {
+  LoginManager,
+  AccessToken,
+  Settings
+} from 'react-native-fbsdk-next';
 
-const appId = "1047121222092614";
+// Initialize Facebook SDK
+Settings.initializeSDK();
 
 export default function LoginScreen() {
   const onLoginPress = () => {};
 
   const onFbLoginPress = async () => {
-    Alert.alert(
-      `Please use our React Native Starer Kit instead. You can download it for free at https://instamobile.io`
-    );
-    // try {
-    //   await Facebook.initializeAsync({
-    //     appId,
-    //   });
-    //   const { type, token } = await Facebook.logInWithReadPermissionsAsync({
-    //     permissions: ["public_profile", "email"],
-    //   });
-    //   if (type === "success") {
-    //     const response = await fetch(
-    //       `https://graph.facebook.com/me?access_token=${token}`
-    //     );
-    //     Alert.alert("Logged in!", `Hi ${(await response.json()).name}!`);
-    //   }
-    // } catch ({ message }) {
-    //   Alert.alert(`Facebook Login Error: ${message}`);
-    // }
+    try {
+      const result = await LoginManager.logInWithPermissions(['public_profile', 'user_friends', 'email']);
+
+      if (result.isCancelled) {
+        Alert.alert('Login was cancelled');
+      } else {
+        // Get the access token
+        const data = await AccessToken.getCurrentAccessToken();
+
+        if (data) {
+          // You can now use the access token to make API calls
+          const response = await fetch(
+            `https://graph.facebook.com/me?access_token=${data.accessToken}&fields=id,name,email`
+          );
+          const userInfo = await response.json();
+          Alert.alert("Logged in!", `Hi ${userInfo.name}!`);
+        } else {
+          Alert.alert('Something went wrong obtaining the access token');
+        }
+      }
+    } catch (error) {
+      Alert.alert(`Facebook Login Error: ${error.message}`);
+    }
   };
 
   return (

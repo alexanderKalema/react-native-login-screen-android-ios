@@ -3,8 +3,21 @@
     "facebookScheme": "fb1047121222092614",
     "facebookAppId": "1047121222092614",
     "facebookDisplayName": "instmobile",
+    "plugins": [
+      [
+        "react-native-fbsdk-next",
+        {
+          "appID": "1047121222092614",
+          "clientToken": "your_client_token_here",
+          "displayName": "instmobile"
+        }
+      ]
+    ],
     "android": {
-      "package": "io.instamobile.login"
+      "package": "io.instamobile.login",
+      "permissions": [
+        "android.permission.INTERNET"
+      ]
     },
     "name": "login-screen",
     "description": "Login Screen implementation by https://instamobile.io and https://iosapptemplates.com .",
@@ -12,7 +25,8 @@
     "privacy": "public",
     "platforms": [
       "ios",
-      "android"
+      "android",
+      "web"
     ],
     "version": "1.0.0",
     "orientation": "portrait",
@@ -29,7 +43,24 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "SKAdNetworkItems": [
+          {
+            "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
+          },
+          {
+            "SKAdNetworkIdentifier": "n38lu8286q.skadnetwork"
+          }
+        ]
+      },
+      "bundleIdentifier": "io.instamobile.login"
     }
   }
 }
